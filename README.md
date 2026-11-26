@@ -2,6 +2,8 @@
 
 App de controle financeiro pessoal num arquivo só: lança receitas e gastos, define limite por categoria e mostra para onde o dinheiro está indo no mês, sem cadastro e sem servidor.
 
+**[Abrir a demo](https://kenzokishi.github.io/minhas-financas/)** · licença MIT
+
 <img src="docs/desktop.jpg" alt="Painel do mês com saldo, gráfico de rosca por categoria, orçamento e gastos por dia" width="100%">
 
 <p align="center"><img src="docs/mobile.jpg" alt="O app no celular" width="300"></p>
