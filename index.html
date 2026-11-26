@@ -449,25 +449,11 @@ function renderList(st){
 }
 
 /* ---------- persistence ---------- */
-let backend=null,saveT=null,saving=false,again=false;
 function setStatus(t,busy){$('status').classList.toggle('busy',!!busy);$('status').lastChild.textContent=t}
 function commit(){
   S.sample=0;
-  try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}
-  if(!backend){setStatus('Salvo neste navegador');return}
-  setStatus('Salvando…',true);clearTimeout(saveT);saveT=setTimeout(flush,500);
-}
-async function flush(){
-  if(saving){again=true;return}
-  saving=true;
-  const body=JSON.parse(JSON.stringify(S));
-  try{await backend.set(body);setStatus('Salvo na sua conta')}
-  catch(e){
-    if(e&&e.code==='unavailable'){await new Promise(r=>setTimeout(r,800+Math.random()*800));try{await backend.set(body);setStatus('Salvo na sua conta')}catch(e2){setStatus('Sem conexão: salvo neste navegador')}}
-    else if(e&&e.code==='quota_exceeded')setStatus('Limite de armazenamento atingido');
-    else{backend=null;setStatus('Salvo neste navegador')}
-  }
-  saving=false;if(again){again=false;flush()}
+  try{localStorage.setItem(LK,JSON.stringify(S));setStatus('Salvo neste navegador')}
+  catch(e){setStatus('Não foi possível salvar neste navegador')}
 }
 
 /* ---------- interactions ---------- */
@@ -549,20 +535,7 @@ $('fDel').onclick=()=>{
 let local=null;try{local=JSON.parse(localStorage.getItem(LK))}catch(e){}
 if(local&&Array.isArray(local.tx))S=norm(local);else{S.tx=sample();S.sample=1}
 render();
-(async()=>{
-  try{
-    if(!window.claude||!window.claude.use){setStatus('Salvo neste navegador');return}
-    const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
-    const id=user?await user.id():null;
-    if(!db||!id){setStatus('Salvo neste navegador');return}
-    const ref=db.doc('data/users/'+id+'/carteira');
-    const tm=setTimeout(()=>setStatus('Conectando à sua conta…',true),10000);
-    const snap=await ref.get();clearTimeout(tm);backend=ref;
-    if(snap.exists){S=norm(JSON.parse(JSON.stringify(snap.data())));try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}render()}
-    else if(!S.sample)flush();
-    setStatus('Salvo na sua conta');
-  }catch(e){setStatus('Salvo neste navegador')}
-})();
+setStatus('Salvo neste navegador');
 }
 </script>
 </body>

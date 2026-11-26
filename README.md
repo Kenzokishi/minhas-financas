@@ -20,7 +20,7 @@ App de controle financeiro pessoal num arquivo só: lança receitas e gastos, de
 
 ## Como funciona
 
-HTML, CSS e JavaScript puros, sem framework e sem build. Os dados ficam salvos no próprio navegador (`localStorage`). Quando o app roda dentro do Claude, ele usa o armazenamento do usuário para sincronizar entre aparelhos e, fora dele, volta sozinho para o navegador.
+HTML, CSS e JavaScript puros, sem framework e sem build. Os dados ficam salvos no próprio navegador (`localStorage`), sem servidor e sem cadastro.
 
 ## Rodar
 
